@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sleep Calculator</title>
+  <meta name="description" content="Find the best time to sleep and wake up for optimal rest.">
+  <style>
+    body { font-family: Arial; text-align: center; padding: 50px; background: #f4f4f4; }
+    input, button { padding: 10px; font-size: 16px; margin: 10px; }
+    #result { margin-top: 20px; font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1>🛏️ Sleep Calculator</h1>
+  <p>Enter your wake-up time:</p>
+  <input type="time" id="wakeTime">
+  <button onclick="calculateSleep()">Calculate</button>
+  <div id="result"></div>
+
+  <script>
+    function calculateSleep() {
+      const wakeTime = document.getElementById('wakeTime').value;
+      if (!wakeTime) return alert("Please enter a time!");
+
+      const [hour, minute] = wakeTime.split(":").map(Number);
+      const wakeDate = new Date();
+      wakeDate.setHours(hour, minute, 0);
+
+      const cycles = [6, 7.5, 9]; // Sleep cycles in hours
+      let results = "💤 Best times to fall asleep:<br>";
+
+      cycles.forEach(cycle => {
+        const sleepTime = new Date(wakeDate.getTime() - cycle * 60 * 60 * 1000);
+        const hours = sleepTime.getHours().toString().padStart(2, '0');
+        const minutes = sleepTime.getMinutes().toString().padStart(2, '0');
+        results += `🕒 ${hours}:${minutes}<br>`;
+      });
+
+      document.getElementById('result').innerHTML = results;
+    }
+  </script>
+</body>
+</html>
